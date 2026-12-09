@@ -65,7 +65,7 @@
     "@types/react-syntax-highlighter": "^15.5.13",
     "@types/swagger-ui-react": "^5.18.0",
     "@vitejs/plugin-react-swc": "^4.3.3",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "globals": "^17.14.0",
