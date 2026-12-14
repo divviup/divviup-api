@@ -9,11 +9,6 @@ use tokio_rustls::TlsAcceptor;
 
 #[tokio::test]
 async fn https_connection() {
-    // Choose aws-lc-rs as the default rustls crypto provider. This is what's currently enabled by
-    // the default Cargo feature. Specifying a default provider here prevents runtime errors if
-    // another dependency also enables the ring feature.
-    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
-
     let self_signed = generate_simple_self_signed(["localhost".into()]).unwrap();
 
     let cert_der = CertificateDer::from(self_signed.cert.der().to_vec());
@@ -21,10 +16,14 @@ async fn https_connection() {
         self_signed.signing_key.serialize_der(),
     ));
 
-    let mut server_config = rustls::ServerConfig::builder()
-        .with_no_client_auth()
-        .with_single_cert(vec![cert_der.clone()], key_der)
-        .unwrap();
+    let mut server_config = rustls::ServerConfig::builder_with_provider(Arc::new(
+        rustls::crypto::aws_lc_rs::default_provider(),
+    ))
+    .with_safe_default_protocol_versions()
+    .unwrap()
+    .with_no_client_auth()
+    .with_single_cert(vec![cert_der.clone()], key_der)
+    .unwrap();
     server_config.alpn_protocols = vec![b"http/1.1".to_vec()];
     let tls_acceptor = TlsAcceptor::from(Arc::new(server_config));
 
