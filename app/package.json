@@ -70,7 +70,7 @@
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "happy-dom": "^21.0.4",
-    "msw": "^3.0.9",
+    "msw": "^3.0.10",
     "postcss-nesting": "^14.0.3",
     "prettier": "^3.10.2",
     "source-map-explorer": "^2.5.3",
